@@ -80,7 +80,7 @@ function Home() {
         </section>
       </main>
       {selectedProject && <ProjectStudy project={selectedProject} onClose={() => setSelectedProject(null)} />}
-      <footer id="contact" className="reveal"><div className="footer-info"><span>윤서진</span><span>Programer</span></div></footer>
+      <footer id="contact" className="reveal"><div className="footer-info"><span>윤서진</span><span>Programmer</span></div></footer>
     </div>
   );
 }

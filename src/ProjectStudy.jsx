@@ -93,10 +93,6 @@ export default function ProjectStudy({ project, onClose }) {
           ))}
         </div>
 
-        <div className="study-topic">
-          <h4>구현 범위와 다음 과제</h4>
-          <p>{study.limits}</p>
-        </div>
       </section>
       <div className="study-end"><button type="button" className="study-back" onClick={onClose}>프로젝트 목록으로 돌아가기</button></div>
     </div>

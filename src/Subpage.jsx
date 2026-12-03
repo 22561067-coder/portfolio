@@ -1,4 +1,5 @@
-import { useEffect, useRef } from "react";
+import SkillStudy from "./SkillStudy";
+import { useEffect, useRef, useState } from "react";
 import { Header, Footer } from "./Layout";
 const email = "22561067@kaywon.ac.kr";
 
@@ -26,6 +27,7 @@ export default function Subpage({ page }) {
 
 function Skills() {
   const sectionRef = useRef(null);
+  const [selectedSkill, setSelectedSkill] = useState(null);
 
   useEffect(() => {
     const observer = new IntersectionObserver((entries) => {
@@ -43,16 +45,19 @@ function Skills() {
   }, []);
 
   return (
+    <>
     <section className="detail-section skills" ref={sectionRef} aria-labelledby="skills-title">
       <h2 className="subpage-label" id="skills-title">SKILLS</h2>
       <div className="skills-list">
         {skills.map(([name, level], index) => (
-          <div className="skill-item reveal" key={name} style={{ "--delay": `${index * 65}ms` }}>
-            <div className="skill-info"><span>{name}</span><span>{level}%</span></div>
+          <button type="button" className="skill-item reveal" aria-haspopup="dialog" aria-label={`${name} 활용 경험 보기`} onClick={() => setSelectedSkill(name)} key={name} style={{ "--delay": `${index * 65}ms` }}>
+            <div className="skill-info"><span>{name}</span><span className="skill-action"><span className="skill-percentage">{level}%</span><span className="skill-open-mark" aria-hidden="true">＋</span></span></div>
             <div className="skill-bar"><div className="skill-level" style={{ width: `${level}%` }} /></div>
-          </div>
+          </button>
         ))}
       </div>
     </section>
+    {selectedSkill && <SkillStudy name={selectedSkill} onClose={() => setSelectedSkill(null)} />}
+    </>
   );
 }
