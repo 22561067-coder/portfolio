@@ -1,5 +1,4 @@
-import SkillStudy from "./SkillStudy";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import { Header, Footer } from "./Layout";
 const email = "22561067@kaywon.ac.kr";
 
@@ -11,7 +10,11 @@ export default function Subpage({ page }) {
     <Header page={page} />
     <main id="page-content" tabIndex={-1}>
       <section className={about ? "hero about-hero" : "hero contact-hero"}>
-        <h1><span>{about ? "ALWAYS BUILDING" : "LET’S CONNECT"}</span></h1>
+        {about ? (
+          <h1><span>ALWAYS BUILDING</span></h1>
+        ) : (
+          <h1 className="split-title"><span>LET’S</span>{" "}<span>CONNECT</span></h1>
+        )}
         {about && <div className="hero-bottom subpage-intro"><span className="subpage-label">윤서진 / WEB DEVELOPER</span><p>직접 만들고, 움직여 보고, 더 나은 방법을 찾습니다. 작은 시도를 하나씩 쌓아가는 윤서진입니다.</p></div>}
         {!about && <div className="hero-bottom subpage-intro contact-intro"><h2 className="subpage-label">EMAIL</h2><div className="detail-body"><a className="contact-email" href={`mailto:${email}`}>{email}<span aria-hidden="true">↗</span></a><p className="contact-note">클릭하면 기본 메일 앱으로 연결됩니다.</p></div></div>}
       </section>
@@ -27,7 +30,6 @@ export default function Subpage({ page }) {
 
 function Skills() {
   const sectionRef = useRef(null);
-  const [selectedSkill, setSelectedSkill] = useState(null);
 
   useEffect(() => {
     const observer = new IntersectionObserver((entries) => {
@@ -45,19 +47,16 @@ function Skills() {
   }, []);
 
   return (
-    <>
     <section className="detail-section skills" ref={sectionRef} aria-labelledby="skills-title">
-      <h2 className="subpage-label" id="skills-title">SKILLS</h2>
+      <h2 className="subpage-label" id="skills-title">SUB SKILLS</h2>
       <div className="skills-list">
         {skills.map(([name, level], index) => (
-          <button type="button" className="skill-item reveal" aria-haspopup="dialog" aria-label={`${name} 활용 경험 보기`} onClick={() => setSelectedSkill(name)} key={name} style={{ "--delay": `${index * 65}ms` }}>
-            <div className="skill-info"><span>{name}</span><span className="skill-action"><span className="skill-percentage">{level}%</span><span className="skill-open-mark" aria-hidden="true">＋</span></span></div>
+          <div className="skill-item reveal" key={name} style={{ "--delay": `${index * 65}ms` }}>
+            <div className="skill-info"><span>{name}</span><span>{level}%</span></div>
             <div className="skill-bar"><div className="skill-level" style={{ width: `${level}%` }} /></div>
-          </button>
+          </div>
         ))}
       </div>
     </section>
-    {selectedSkill && <SkillStudy name={selectedSkill} onClose={() => setSelectedSkill(null)} />}
-    </>
   );
 }

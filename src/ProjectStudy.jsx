@@ -29,10 +29,12 @@ export default function ProjectStudy({ project, onClose }) {
       <header className="study-heading"><span className="study-kicker">INTERACTION CASE STUDY</span><h2 id="study-title">{project.title}</h2><p className="study-subtitle">{study.subtitle}</p><p>{study.summary}</p><div className="study-tags">{study.stack.map(tag => <span key={tag}>{tag}</span>)}</div>{project.url ? <a className="project-visit" href={project.url} target="_blank" rel="noopener noreferrer">사이트 바로가기 ↗</a> : <span className="project-link-pending">사이트 링크 준비 중</span>}</header>
       <section className="study-section" aria-labelledby="study-design">
         <h3 id="study-design">01 / 디자인</h3>
-        {study.design.map(({ title, text }) => (
+        {study.designImage && <StudyFigure image={study.designImage} />}
+        {study.design.map(({ title, text, image }) => (
           <article className="study-item" key={title}>
             <h4>{title}</h4>
             <p>{text}</p>
+            {image && <StudyFigure image={image} />}
           </article>
         ))}
       </section>
@@ -53,7 +55,12 @@ export default function ProjectStudy({ project, onClose }) {
 
         <div className="study-topic">
           <h4>AI 활용과 결과물 개선</h4>
-          <p>{study.aiIteration}</p>
+          {study.aiIteration.map(({ title, text }) => (
+            <article className="study-item" key={title}>
+              <h5>{title}</h5>
+              <p>{text}</p>
+            </article>
+          ))}
         </div>
 
         <div className="study-topic">
@@ -97,4 +104,13 @@ export default function ProjectStudy({ project, onClose }) {
       <div className="study-end"><button type="button" className="study-back" onClick={onClose}>프로젝트 목록으로 돌아가기</button></div>
     </div>
   </dialog>;
+}
+
+function StudyFigure({ image: { src, alt, width, height, caption } }) {
+  return (
+    <figure className="study-figure">
+      <img src={src} alt={alt} width={width} height={height} loading="lazy" decoding="async" />
+      {caption && <figcaption>{caption}</figcaption>}
+    </figure>
+  );
 }

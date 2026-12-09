@@ -17,6 +17,6 @@ export function Header({ page = "home" }) {
   );
 }
 
-export function Footer() {
-  return <footer className="subpage-footer"><div className="footer-info"><span>윤서진</span><span>2026 WEB PORTFOLIO</span></div></footer>;
+export function Footer({ id, className = "subpage-footer" } = {}) {
+  return <footer id={id} className={className}><div className="footer-info"><span>윤서진</span><span>Digital Media Creator</span></div></footer>;
 }

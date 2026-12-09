@@ -596,27 +596,27 @@ main:focus { outline: none; }
 @media(hover:none),(pointer:coarse){.project-study-open{pointer-events:auto}}
 @media(max-width:700px){.project-study{width:calc(100vw - 20px);max-height:94svh}.study-bar{padding:13px 18px}.study-content{padding:32px 22px 25px}.study-content p{font-size:12px;line-height:1.9}.study-content .study-subtitle{font-size:15px}.study-section{padding-top:26px;margin-top:27px}.study-item :is(h4,h5),.study-trouble h5{font-size:15px}.study-trouble dl{grid-template-columns:30px minmax(0,1fr);gap:12px;font-size:11px}.study-content pre{padding:14px}.study-content pre code{font-size:10px}.project-study-open{margin-top:15px;padding:10px 13px}}
 
-.home-hero h1 {
+.home-hero h1,
+.contact-hero .split-title {
   font-weight: 600;
   letter-spacing: -.06em;
   font-size: clamp(42px, 10vw, 136px);
   line-height: .92;
 }
 
-.home-hero h1 span {
+.home-hero h1 span,
+.contact-hero .split-title span {
   display: block;
 }
 
-.home-hero h1 span + span {
+.home-hero h1 span + span,
+.contact-hero .split-title span + span {
   animation-delay: 90ms;
 }
 
-/* Skill detail controls retain the existing reveal and bar interactions. */
-button.skill-item{display:block;width:100%;min-width:0;text-align:left;background:transparent;border:0;border-radius:0;color:inherit;font:inherit;padding:14px 0;cursor:pointer;-webkit-appearance:none;appearance:none}
-button.skill-item:focus-visible{outline:1px solid #eee;outline-offset:8px}
-.skill-action{display:flex;align-items:center;gap:14px}
-.skill-open-mark{font-size:15px;color:#888;transition:color 200ms,transform 200ms}
-.skill-item:hover .skill-open-mark,.skill-item:focus-visible .skill-open-mark{color:#fff;transform:rotate(90deg)}
-.skill-item:active .skill-info{transform:translateX(4px) scale(.99)}
-.skill-study .study-heading h2{font-size:clamp(30px,6vw,62px);overflow-wrap:anywhere}
-@media(prefers-reduced-motion:reduce){.skill-open-mark{transition:none}}
+.study-figure { margin: 0 0 28px; }
+.study-figure img { display: block; width: 100%; height: auto; border: 1px solid #333; }
+.study-figure figcaption { margin-top: 10px; color: #aaa; font-size: 12px; line-height: 1.65; }
+
+.study-item .study-figure { margin: 18px 0 0; }
+.study-item > p { max-width: 68ch; margin-block: 8px 0; }
